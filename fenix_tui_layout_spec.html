@@ -1,0 +1,249 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap');
+  .wrap { font-family: 'JetBrains Mono', monospace; background: #0a0c10; padding: 14px; border-radius: 10px; }
+  .zone-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 3px 7px; border-radius: 3px; display: inline-block;
+  }
+  .badge-tb  { background:#0f1e3a; color:#7eb8f7; border:1px solid #1e3d6e; }
+  .badge-sb  { background:#0f2a1a; color:#7ec896; border:1px solid #1e5030; }
+  .badge-rb  { background:#2a1f0e; color:#f0c674; border:1px solid #5a4020; }
+  .badge-pe  { background:#2a1f0e; color:#e0956b; border:1px solid #5a3010; }
+  .badge-re  { background:#1a2a1a; color:#98c279; border:1px solid #2a5a2a; }
+  .badge-st  { background:#1e1e1e; color:#5c6070; border:1px solid #2a2d35; }
+  .badge-cp  { background:#1a1230; color:#c678dd; border:1px solid #3a2860; }
+  .anno-line { stroke:#2a2d35; stroke-width:1; stroke-dasharray:4 3; fill:none; }
+  .anno-dot  { fill:#3d4150; }
+</style>
+
+<h2 class="sr-only">FENIX TUI layout specification — annotated diagram showing all named UI zones</h2>
+
+<div class="wrap">
+<svg width="100%" viewBox="0 0 680 580">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- ── TITLEBAR ── -->
+  <rect x="10" y="10" width="620" height="26" rx="3" fill="#0d0f14" stroke="#1e3d6e" stroke-width="1.5"/>
+  <text font-family="JetBrains Mono,monospace" font-size="10" font-weight="600" fill="#7eb8f7" x="20" y="27" letter-spacing="2">▸ FENIX</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#5c6070" x="90" y="27">│</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#f0c674" x="100" y="27">NORMAL</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#3d4150" x="420" y="27">workspace: personal │ 2026-06-06</text>
+
+  <!-- ── SIDEBAR ── -->
+  <rect x="10" y="38" width="145" height="490" rx="0" fill="#0d0f14" stroke="#2a2d35" stroke-width="1"/>
+  <!-- search box inside sidebar -->
+  <rect x="18" y="50" width="129" height="22" rx="2" fill="#12141a" stroke="#2a2d35" stroke-width="0.5"/>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#3d4150" x="26" y="65">/ search...</text>
+  <!-- tree items -->
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#7eb8f7" x="18" y="92">▾ ◈ api-v2</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#5c6070" x="26" y="108">  ▾ ◈ auth</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#f0c674" x="34" y="122">    ● login</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#f0c674" x="34" y="136">    ● refresh</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#e06c75" x="34" y="150">    ● logout</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#5c6070" x="26" y="166">  ▾ ◈ users</text>
+  <!-- selected item -->
+  <rect x="18" y="170" width="129" height="16" rx="1" fill="#1e2533" stroke="#7eb8f7" stroke-width="0.5"/>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#7eb8f7" x="34" y="182">    ● list users</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#82c89a" x="34" y="198">    ● get by id</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#f0c674" x="34" y="212">    ● create user</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#e0956b" x="34" y="226">    ● update user</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#5c6070" x="26" y="242">  ▸ ◈ products</text>
+  <!-- env strip -->
+  <rect x="10" y="496" width="145" height="32" fill="#090b0f" stroke="#2a2d35" stroke-width="0.5"/>
+  <text font-family="JetBrains Mono,monospace" font-size="9" fill="#5c6070" x="18" y="514">env</text>
+  <rect x="36" y="504" width="60" height="14" rx="2" fill="#131d17" stroke="#2a5436" stroke-width="0.5"/>
+  <text font-family="JetBrains Mono,monospace" font-size="9" fill="#82c89a" x="41" y="514">● staging</text>
+
+  <!-- ── REQUEST BAR ── -->
+  <rect x="157" y="38" width="473" height="70" rx="0" fill="#0d0f14" stroke="#2a2d35" stroke-width="1"/>
+  <!-- method badge -->
+  <rect x="166" y="52" width="38" height="20" rx="2" fill="#131d17" stroke="#2a4535" stroke-width="0.5"/>
+  <text font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#82c89a" x="170" y="66">GET</text>
+  <!-- url bar -->
+  <rect x="210" y="52" width="360" height="20" rx="2" fill="#12141a" stroke="#2a2d35" stroke-width="0.5"/>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#5c6070" x="217" y="66">https://</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#7eb8f7" x="264" y="66">{{base_url}}</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#c8ccd4" x="326" y="66">/api/v2/users</text>
+  <!-- send button -->
+  <rect x="576" y="52" width="46" height="20" rx="2" fill="#1a2744" stroke="#2a4570" stroke-width="0.5"/>
+  <text font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#7eb8f7" x="583" y="66">SEND</text>
+  <!-- tab strip -->
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#c8ccd4" x="166" y="100">params</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#5c6070" x="220" y="100">headers</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#5c6070" x="276" y="100">body</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#5c6070" x="310" y="100">auth</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#5c6070" x="344" y="100">scripts</text>
+
+  <!-- ── PARAMS EDITOR ── -->
+  <rect x="157" y="110" width="473" height="180" rx="0" fill="#0d0f14" stroke="#2a2d35" stroke-width="1"/>
+  <text font-family="JetBrains Mono,monospace" font-size="9" fill="#5c6070" x="166" y="126" letter-spacing="1">KEY</text>
+  <text font-family="JetBrains Mono,monospace" font-size="9" fill="#5c6070" x="320" y="126" letter-spacing="1">VALUE</text>
+  <text font-family="JetBrains Mono,monospace" font-size="9" fill="#5c6070" x="450" y="126" letter-spacing="1">DESC</text>
+  <line x1="166" y1="130" x2="610" y2="130" stroke="#1e2128" stroke-width="0.5"/>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#82c89a" x="166" y="146">☑</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#7eb8f7" x="182" y="146">page</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#c8ccd4" x="320" y="146">1</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#5c6070" x="450" y="146">page number</text>
+  <line x1="166" y1="152" x2="610" y2="152" stroke="#1e2128" stroke-width="0.5" stroke-dasharray="3 3"/>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#82c89a" x="166" y="168">☑</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#7eb8f7" x="182" y="168">limit</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#f0c674" x="320" y="168">{{page_size}}</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#5c6070" x="450" y="168">per page</text>
+  <line x1="166" y1="174" x2="610" y2="174" stroke="#1e2128" stroke-width="0.5" stroke-dasharray="3 3"/>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#3d4150" x="166" y="190">☐</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#3d4150" x="182" y="190">sort</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#3d4150" x="320" y="190">created_at</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#3d4150" x="450" y="190">disabled</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#3d4150" x="166" y="220">+ add parameter</text>
+
+  <!-- ── RESPONSE PANE ── -->
+  <rect x="157" y="292" width="473" height="236" rx="0" fill="#0d0f14" stroke="#2a2d35" stroke-width="1"/>
+  <!-- response meta -->
+  <rect x="157" y="292" width="473" height="22" fill="#090b0f" stroke="#2a2d35" stroke-width="0.5"/>
+  <text font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#82c89a" x="166" y="307">200 OK</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#5c6070" x="218" y="307">time:</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#8a8f9e" x="248" y="307">142ms</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#5c6070" x="302" y="307">size:</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#8a8f9e" x="332" y="307">2.4 KB</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#2a4570" x="490" y="307">‹r› raw  ‹p› pretty</text>
+  <!-- json body -->
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#c8ccd4" x="166" y="328">{</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#7eb8f7" x="178" y="344">  "data"</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#c8ccd4" x="222" y="344">: [</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#c8ccd4" x="190" y="360">    {</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#7eb8f7" x="214" y="360"> "id"</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#d19a66" x="244" y="360">: 1</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#c8ccd4" x="266" y="360">,</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#7eb8f7" x="272" y="360"> "name"</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#98c279" x="314" y="360">: "Ariadne Voss"</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#c8ccd4" x="166" y="376">    ...</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#c8ccd4" x="178" y="392">  ],</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#7eb8f7" x="178" y="408">  "meta"</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#c8ccd4" x="224" y="408">: {</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#7eb8f7" x="248" y="408"> "total"</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#d19a66" x="296" y="408">: 48</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#c8ccd4" x="318" y="408"> }</text>
+  <text font-family="JetBrains Mono,monospace" font-size="10" fill="#c8ccd4" x="166" y="424">}</text>
+
+  <!-- ── STATUS BAR ── -->
+  <rect x="10" y="530" width="620" height="20" rx="0" fill="#090b0f" stroke="#1e2128" stroke-width="0.5"/>
+  <text font-family="JetBrains Mono,monospace" font-size="9" fill="#2a4570" x="18" y="543">‹tab›</text>
+  <text font-family="JetBrains Mono,monospace" font-size="9" fill="#3d4150" x="46" y="543">focus</text>
+  <text font-family="JetBrains Mono,monospace" font-size="9" fill="#1e2128" x="84" y="543">│</text>
+  <text font-family="JetBrains Mono,monospace" font-size="9" fill="#2a4570" x="90" y="543">‹j/k›</text>
+  <text font-family="JetBrains Mono,monospace" font-size="9" fill="#3d4150" x="120" y="543">nav</text>
+  <text font-family="JetBrains Mono,monospace" font-size="9" fill="#1e2128" x="140" y="543">│</text>
+  <text font-family="JetBrains Mono,monospace" font-size="9" fill="#2a4570" x="146" y="543">‹n›</text>
+  <text font-family="JetBrains Mono,monospace" font-size="9" fill="#3d4150" x="164" y="543">new</text>
+  <text font-family="JetBrains Mono,monospace" font-size="9" fill="#1e2128" x="188" y="543">│</text>
+  <text font-family="JetBrains Mono,monospace" font-size="9" fill="#2a4570" x="194" y="543">‹:›</text>
+  <text font-family="JetBrains Mono,monospace" font-size="9" fill="#3d4150" x="210" y="543">cmd</text>
+  <text font-family="JetBrains Mono,monospace" font-size="9" fill="#2a4570" x="480" y="543">fenix v0.1.0  ratatui + crossterm</text>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- ANNOTATION ARROWS + LABELS -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+
+  <!-- TITLEBAR label -->
+  <line x1="320" y1="8" x2="320" y2="0" class="anno-line" stroke="#1e3d6e" marker-end="url(#arr)"/>
+
+  <!-- Titlebar right callout -->
+  <circle cx="480" cy="23" r="2" class="anno-dot"/>
+  <line x1="482" y1="23" x2="636" y2="23" class="anno-line" stroke="#2a2d35"/>
+  <foreignObject x="638" y="14" width="38" height="20">
+    <div xmlns="http://www.w3.org/1999/xhtml"><span class="zone-label badge-tb" style="font-size:9px;padding:2px 5px;white-space:nowrap">① titlebar</span></div>
+  </foreignObject>
+
+  <!-- SIDEBAR callout -->
+  <circle cx="82" cy="260" r="2" class="anno-dot"/>
+  <line x1="6" y1="260" x2="0" y2="260" class="anno-line" stroke="#2a2d35"/>
+
+  <!-- REQUEST BAR callout -->
+  <circle cx="393" cy="60" r="2" class="anno-dot"/>
+  <line x1="393" y1="36" x2="393" y2="10" class="anno-line" stroke="#2a2d35"/>
+
+  <!-- Use foreignObject for HTML badges right side -->
+  <!-- All right-side annotation foreignObjects -->
+
+  <!-- Sidebar -->
+  <circle cx="155" cy="270" r="2" class="anno-dot"/>
+  <line x1="157" y1="270" x2="636" y2="270" class="anno-line" stroke="#2a2d35"/>
+  <foreignObject x="638" y="261" width="38" height="20">
+    <div xmlns="http://www.w3.org/1999/xhtml"><span class="zone-label badge-sb" style="font-size:9px;padding:2px 5px;white-space:nowrap">② sidebar</span></div>
+  </foreignObject>
+
+  <!-- Env strip -->
+  <circle cx="155" cy="513" r="2" class="anno-dot"/>
+  <line x1="157" y1="513" x2="636" y2="513" class="anno-line" stroke="#2a2d35"/>
+  <foreignObject x="638" y="503" width="44" height="20">
+    <div xmlns="http://www.w3.org/1999/xhtml"><span class="zone-label badge-cp" style="font-size:9px;padding:2px 5px;white-space:nowrap">③ env strip</span></div>
+  </foreignObject>
+
+  <!-- Request bar -->
+  <circle cx="393" cy="61" r="2" class="anno-dot"/>
+  <line x1="630" y1="61" x2="636" y2="61" class="anno-line" stroke="#2a2d35"/>
+  <foreignObject x="638" y="52" width="38" height="20">
+    <div xmlns="http://www.w3.org/1999/xhtml"><span class="zone-label badge-rb" style="font-size:9px;padding:2px 5px;white-space:nowrap">④ req bar</span></div>
+  </foreignObject>
+
+  <!-- Tab bar -->
+  <circle cx="350" cy="100" r="2" class="anno-dot"/>
+  <line x1="630" y1="100" x2="636" y2="100" class="anno-line" stroke="#2a2d35"/>
+  <foreignObject x="638" y="91" width="38" height="20">
+    <div xmlns="http://www.w3.org/1999/xhtml"><span class="zone-label badge-rb" style="font-size:9px;padding:2px 5px;white-space:nowrap">⑤ tab bar</span></div>
+  </foreignObject>
+
+  <!-- Params editor -->
+  <circle cx="393" cy="190" r="2" class="anno-dot"/>
+  <line x1="630" y1="190" x2="636" y2="190" class="anno-line" stroke="#2a2d35"/>
+  <foreignObject x="638" y="180" width="38" height="20">
+    <div xmlns="http://www.w3.org/1999/xhtml"><span class="zone-label badge-pe" style="font-size:9px;padding:2px 5px;white-space:nowrap">⑥ editor</span></div>
+  </foreignObject>
+
+  <!-- Response meta strip -->
+  <circle cx="393" cy="303" r="2" class="anno-dot"/>
+  <line x1="630" y1="303" x2="636" y2="303" class="anno-line" stroke="#2a2d35"/>
+  <foreignObject x="638" y="294" width="38" height="20">
+    <div xmlns="http://www.w3.org/1999/xhtml"><span class="zone-label badge-re" style="font-size:9px;padding:2px 5px;white-space:nowrap">⑦ res meta</span></div>
+  </foreignObject>
+
+  <!-- Response body -->
+  <circle cx="393" cy="390" r="2" class="anno-dot"/>
+  <line x1="630" y1="390" x2="636" y2="390" class="anno-line" stroke="#2a2d35"/>
+  <foreignObject x="638" y="381" width="38" height="20">
+    <div xmlns="http://www.w3.org/1999/xhtml"><span class="zone-label badge-re" style="font-size:9px;padding:2px 5px;white-space:nowrap">⑧ res body</span></div>
+  </foreignObject>
+
+  <!-- Status bar -->
+  <circle cx="393" cy="540" r="2" class="anno-dot"/>
+  <line x1="630" y1="540" x2="636" y2="540" class="anno-line" stroke="#2a2d35"/>
+  <foreignObject x="638" y="531" width="38" height="20">
+    <div xmlns="http://www.w3.org/1999/xhtml"><span class="zone-label badge-st" style="font-size:9px;padding:2px 5px;white-space:nowrap">⑨ statusbar</span></div>
+  </foreignObject>
+
+  <!-- ── DIVIDER LINES between main panes (dashed red hints) ── -->
+  <line x1="157" y1="108" x2="630" y2="108" stroke="#2a2d35" stroke-width="1" stroke-dasharray="6 4"/>
+  <line x1="157" y1="290" x2="630" y2="290" stroke="#2a2d35" stroke-width="1" stroke-dasharray="6 4"/>
+  <line x1="157" y1="528" x2="630" y2="528" stroke="#1e2128" stroke-width="1" stroke-dasharray="6 4"/>
+  <line x1="155" y1="38" x2="155" y2="528" stroke="#2a2d35" stroke-width="1" stroke-dasharray="6 4"/>
+
+</svg>
+
+<!-- Legend strip -->
+<div style="display:flex;flex-wrap:wrap;gap:8px;padding:10px 4px 4px;font-family:'JetBrains Mono',monospace">
+  <span class="zone-label badge-tb" style="font-size:10px">① titlebar</span>
+  <span class="zone-label badge-sb" style="font-size:10px">② sidebar</span>
+  <span class="zone-label badge-cp" style="font-size:10px">③ env strip</span>
+  <span class="zone-label badge-rb" style="font-size:10px">④ request bar</span>
+  <span class="zone-label badge-rb" style="font-size:10px">⑤ tab bar</span>
+  <span class="zone-label badge-pe" style="font-size:10px">⑥ params / body editor</span>
+  <span class="zone-label badge-re" style="font-size:10px">⑦ response meta</span>
+  <span class="zone-label badge-re" style="font-size:10px">⑧ response body</span>
+  <span class="zone-label badge-st" style="font-size:10px">⑨ status bar</span>
+</div>
+</div>
