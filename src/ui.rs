@@ -1,6 +1,4 @@
-use std::time::{SystemTime, UNIX_EPOCH};
-
-use crate::app::App;
+use crate::{app::App, components::request_bar::HttpMethod};
 use ratatui::{
     Frame,
     layout::{Alignment, Constraint, Direction, Flex, Layout, Rect},
@@ -8,7 +6,6 @@ use ratatui::{
     text::{Line, Span},
     widgets::{Block, Borders, Clear, List, ListItem, Padding, Paragraph},
 };
-use tui_menu::Menu;
 
 const BG: Color = Color::Rgb(10, 12, 16);
 const PANEL: Color = Color::Rgb(13, 15, 20);
@@ -81,13 +78,12 @@ pub fn title_bar(app: &App, frame: &mut Frame, area: Rect) {
                 .add_modifier(Modifier::BOLD),
         ),
         Span::styled(" │ ", Style::default().fg(MUTED).bg(PANEL)),
-        Span::styled(app.mode.as_str(), Style::default().fg(YELLOW).bg(PANEL)),
+        Span::styled(app.current_mode(), Style::default().fg(YELLOW).bg(PANEL)),
     ]));
 
     let meta = Paragraph::new(Line::from(vec![
         Span::styled("workspace: personal", Style::default().fg(DIM).bg(PANEL)),
         Span::styled(" │ ", Style::default().fg(MUTED).bg(PANEL)),
-        Span::styled(current_wib_date_time(), Style::default().fg(DIM).bg(PANEL)),
     ]))
     .alignment(Alignment::Right);
 
@@ -170,6 +166,10 @@ fn workspace(app: &mut App, frame: &mut Frame, area: Rect) {
     request_bar(app, frame, chunks[0]);
     params_editor(frame, chunks[1]);
     response_pane(frame, chunks[2]);
+
+    if app.request_bar.method_picker.is_visible() {
+        render_method_picker(app, frame, area);
+    }
 }
 
 fn request_bar(app: &mut App, frame: &mut Frame, area: Rect) {
@@ -191,7 +191,7 @@ fn request_bar(app: &mut App, frame: &mut Frame, area: Rect) {
         ])
         .split(rows[0]);
 
-    let method_block = Paragraph::new("GET")
+    let method_block = Paragraph::new(app.request_bar.method.as_str())
         .alignment(Alignment::Left)
         .style(
             Style::default()
@@ -207,7 +207,7 @@ fn request_bar(app: &mut App, frame: &mut Frame, area: Rect) {
 
     let url = Paragraph::new(Line::from(vec![Span::styled(
         app.request_bar.url.clone(),
-        Style::default().fg(MUTED).bg(INPUT),
+        Style::default().fg(TEXT).bg(INPUT),
     )]))
     .block(
         Block::default()
@@ -242,19 +242,6 @@ fn request_bar(app: &mut App, frame: &mut Frame, area: Rect) {
     frame.render_widget(url, request[1]);
     frame.render_widget(send, request[2]);
     frame.render_widget(tabs, rows[1]);
-
-    if app.request_bar.show_method_picker {
-        let popup = Rect {
-            x: request[0].x,
-            y: request[0].y + request[0].height,
-            width: 10,
-            height: 8,
-        };
-
-        frame.render_widget(Clear, popup);
-        let menu = Menu::new();
-        frame.render_stateful_widget(menu, popup, &mut app.request_bar.method_list);
-    }
 }
 
 fn params_editor(frame: &mut Frame, area: Rect) {
@@ -447,15 +434,23 @@ fn tree_item(text: &'static str, color: Color) -> ListItem<'static> {
     ListItem::new(text).style(Style::default().fg(color).bg(PANEL))
 }
 
-fn current_wib_date_time() -> String {
-    let seconds = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map(|duration| (duration.as_secs() + 25_200) % 86_400)
-        .unwrap_or(0);
+fn render_method_picker(app: &mut App, frame: &mut Frame, area: Rect) {
+    let methods: Vec<ListItem> = HttpMethod::iter()
+        .map(|m| ListItem::new(m.as_str()))
+        .collect();
 
-    let hours = seconds / 3_600;
-    let minutes = (seconds % 3_600) / 60;
-    let seconds = seconds % 60;
+    let popup = Rect {
+        x: area.x,
+        y: area.y,
+        width: 15,
+        height: methods.len() as u16 + 2,
+    };
 
-    format!("{hours:02}:{minutes:02}:{seconds:02} WIB")
+    let list = List::new(methods)
+        .block(Block::bordered().title("Methods"))
+        .highlight_symbol(">> ")
+        .highlight_style(Style::new().reversed());
+
+    frame.render_widget(Clear, popup);
+    frame.render_stateful_widget(list, popup, &mut app.request_bar.method_picker.state());
 }

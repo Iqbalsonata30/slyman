@@ -1,4 +1,4 @@
-use tui_menu::MenuState;
+use crate::components::method_picker::MethodPicker;
 
 #[derive(Debug, Clone, Default, Copy, PartialEq, Eq)]
 pub enum HttpMethod {
@@ -11,7 +11,7 @@ pub enum HttpMethod {
     OPTIONS,
 }
 impl HttpMethod {
-    pub const ALL: [HttpMethod; 6] = [
+    const METHODS: [HttpMethod; 6] = [
         HttpMethod::GET,
         HttpMethod::POST,
         HttpMethod::PUT,
@@ -21,25 +21,24 @@ impl HttpMethod {
     ];
 
     pub fn iter() -> impl Iterator<Item = HttpMethod> {
-        Self::ALL.into_iter()
+        Self::METHODS.into_iter()
     }
 
     pub fn as_str(&self) -> &'static str {
         match self {
-            HttpMethod::GET => "GET",
-            HttpMethod::POST => "POST",
-            HttpMethod::PUT => "PUT",
-            HttpMethod::PATCH => "PATCH",
-            HttpMethod::DELETE => "DELETE",
-            HttpMethod::OPTIONS => "OPTIONS",
+            Self::GET => "GET",
+            Self::POST => "POST",
+            Self::PUT => "PUT",
+            Self::PATCH => "PATCH",
+            Self::DELETE => "DELETE",
+            Self::OPTIONS => "OPTIONS",
         }
     }
 }
 
 pub struct RequestBar {
     pub method: HttpMethod,
-    pub show_method_picker: bool,
-    pub method_list: MenuState<HttpMethod>,
+    pub method_picker: MethodPicker,
     pub url: String,
     pub cursor_position: usize,
 }
